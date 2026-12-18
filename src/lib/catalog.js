@@ -1,5 +1,3 @@
-import { COLORS } from "@/data/colors";
-import { RECIPES } from "@/data/recipes";
 import { TONERS, NEUTRAL_TONERS } from "@/data/toners";
 
 // Finition déduite des toners de la formule.
@@ -34,10 +32,34 @@ export function previewHex(recipe = {}) {
   }).join("").toUpperCase();
 }
 
+// Ligne de la table `kapci_colors` (Supabase) -> forme interne { id, maker, code, name, line, years, referenceHex, recipe }.
+export const fromRow = (r) => ({
+  id: r.id,
+  maker: r.maker,
+  code: r.code,
+  name: r.name ?? "",
+  line: r.line,
+  years: r.years ?? "",
+  referenceHex: r.reference_hex || undefined,
+  recipe: r.recipe || {},
+});
+
+// Forme interne -> ligne de la table `kapci_colors`.
+export const toRow = (c) => ({
+  id: c.id,
+  maker: c.maker,
+  code: c.code,
+  name: c.name,
+  line: c.line,
+  years: c.years,
+  reference_hex: c.referenceHex ? c.referenceHex.toUpperCase() : null,
+  recipe: c.recipe,
+});
+
 // `hex` reste accepté comme ancien nom de champ, mais désigne toujours une
 // référence saisie/importée (jamais le résultat du calcul).
 export const enrich = (c) => {
-  const recipe = RECIPES[c.id] || {};
+  const recipe = c.recipe || {};
   const calculatedHex = previewHex(recipe);
   const referenceHex = c.referenceHex || c.hex || null;
   return {
@@ -52,6 +74,6 @@ export const enrich = (c) => {
   };
 };
 
-export const CATALOG = COLORS.map(enrich);
-export const MAKERS = [...new Set(CATALOG.map((c) => c.maker))].sort();
+export const buildCatalog = (colors) => colors.map(enrich);
+export const makersOf = (catalog) => [...new Set(catalog.map((c) => c.maker))].sort();
 export const FINISHES = ["Unie", "Métallisée", "Nacrée", "Mate"];

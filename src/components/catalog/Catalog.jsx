@@ -2,19 +2,20 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CATALOG, MAKERS, FINISHES } from "@/lib/catalog";
+import { makersOf, FINISHES } from "@/lib/catalog";
 import { PAINT_LINES } from "@/data/toners";
 import ColorChip from "./ColorChip";
 import ColorDetail from "./ColorDetail";
 
 const ALL = "Tous";
 
-export default function Catalog() {
+export default function Catalog({ catalog }) {
+  const makers = useMemo(() => makersOf(catalog), [catalog]);
   const [query, setQuery] = useState("");
   const [maker, setMaker] = useState(ALL);
   const [line, setLine] = useState(ALL);
   const [finish, setFinish] = useState(ALL);
-  const [selectedId, setSelectedId] = useState(CATALOG[0]?.id);
+  const [selectedId, setSelectedId] = useState(catalog[0]?.id);
   const [pos, setPos] = useState(50);
   const [sheetOpen, setSheetOpen] = useState(false); // fiche détail en feuille basse (téléphone)
 
@@ -32,18 +33,18 @@ export default function Catalog() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CATALOG.filter((c) => {
+    return catalog.filter((c) => {
       const text = `${c.code} ${c.name} ${c.maker}`.toLowerCase();
       return (!q || text.includes(q)) &&
         (maker === ALL || c.maker === maker) &&
         (line === ALL || c.line === line) &&
         (finish === ALL || c.finish === finish);
     });
-  }, [query, maker, line, finish]);
+  }, [catalog, query, maker, line, finish]);
 
-  const selected = CATALOG.find((c) => c.id === selectedId);
+  const selected = catalog.find((c) => c.id === selectedId);
 
-  if (!CATALOG.length) {
+  if (!catalog.length) {
     return (
       <section aria-label="Catalogue">
         <h2 className="sectionTitle">Nuancier</h2>
@@ -72,7 +73,7 @@ export default function Catalog() {
           />
           <select value={maker} onChange={(e) => setMaker(e.target.value)} aria-label="Constructeur">
             <option value={ALL}>Constructeurs</option>
-            {MAKERS.map((m) => <option key={m}>{m}</option>)}
+            {makers.map((m) => <option key={m}>{m}</option>)}
           </select>
           <select value={line} onChange={(e) => setLine(e.target.value)} aria-label="Gamme">
             <option value={ALL}>Gammes</option>

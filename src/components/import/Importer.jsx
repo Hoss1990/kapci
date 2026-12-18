@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { COLORS } from "@/data/colors";
-import { RECIPES } from "@/data/recipes";
+import { useRouter } from "next/navigation";
 import { TONERS, PAINT_LINES } from "@/data/toners";
-import { CATALOG, previewHex, finishOf } from "@/lib/catalog";
-import {
-  parsePaste, checkDraft, assignIds, colorLine, recipeLine, colorsFile, recipesFile,
-} from "@/lib/importer";
+import { previewHex, finishOf, toRow } from "@/lib/catalog";
+import { parsePaste, checkDraft, assignIds } from "@/lib/importer";
+import { getSupabase } from "@/lib/supabase";
 import { fmt, sentenceCase } from "@/lib/format";
 
 const STORE = "kapci-import-lot";
@@ -20,20 +18,46 @@ B230\tOxide YELL.\t6.1\t499.9\t
 Manufacturer.\tColor Code.\tColor Name.\tYear.
 AUDI\tLB9A\tCORTINAWEISS\t2014 - 2018`;
 
-function download(name, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/javascript;charset=utf-8" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: name });
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-export default function Importer() {
+export default function Importer({ catalog, source }) {
+  const router = useRouter();
+  const supabase = getSupabase();
   const [text, setText] = useState("");
   const [drafts, setDrafts] = useState([]);
   const [notice, setNotice] = useState(null);
-  const [copied, setCopied] = useState(null);
+
+  // Connexion : seuls les comptes listés dans `kapci_admins` peuvent enregistrer.
+  const [session, setSession] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [authMsg, setAuthMsg] = useState(null);
+  const [signingIn, setSigningIn] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, [supabase]);
+
+  useEffect(() => {
+    if (!supabase || !session) { setIsAdmin(false); return; }
+    let cancelled = false;
+    supabase.from("kapci_admins").select("user_id").eq("user_id", session.user.id).maybeSingle()
+      .then(({ data }) => { if (!cancelled) setIsAdmin(Boolean(data)); });
+    return () => { cancelled = true; };
+  }, [supabase, session]);
+
+  const signIn = async (e) => {
+    e.preventDefault();
+    setSigningIn(true);
+    setAuthMsg(null);
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) setAuthMsg("Connexion refusée : e-mail ou mot de passe incorrect.");
+    else setPassword("");
+    setSigningIn(false);
+  };
+  const signOut = () => supabase.auth.signOut();
 
   // Le lot en cours est gardé dans ce navigateur pour ne rien perdre en cas de rechargement.
   // `loaded` évite d'écraser la sauvegarde par un lot vide avant sa lecture (bug du mode strict de React).
@@ -67,64 +91,72 @@ export default function Importer() {
 
   // Contrôle de chaque brouillon contre le nuancier et contre les brouillons précédents.
   const checked = useMemo(() => {
-    const known = [...CATALOG];
+    const known = [...catalog];
     return drafts.map((d) => {
       const check = checkDraft(d, known);
-      if (check.ok && !check.duplicateOf) known.push({ id: `lot #${known.length - CATALOG.length + 1}`, maker: d.maker, code: d.code, line: d.line, recipe: check.recipe });
+      if (check.ok && !check.duplicateOf) known.push({ id: `lot #${known.length - catalog.length + 1}`, maker: d.maker, code: d.code, line: d.line, recipe: check.recipe });
       return { draft: d, check };
     });
-  }, [drafts]);
+  }, [drafts, catalog]);
 
   const ready = checked.filter(({ check }) => check.ok && !check.duplicateOf);
   const toFix = checked.filter(({ check }) => !check.ok).length;
 
   const output = useMemo(() => {
-    const withIds = assignIds(ready.map(({ draft, check }) => ({
+    const rows = assignIds(ready.map(({ draft, check }) => ({
       maker: draft.maker.trim(), code: draft.code.trim(), name: draft.name.trim(),
       line: draft.line, years: draft.years.trim(), referenceHex: draft.referenceHex ?? draft.hex ?? "", recipe: check.recipe,
-    })), COLORS.map((c) => c.id));
-    return {
-      count: withIds.length,
-      colors: withIds.map((c) => colorLine(c)).join("\n"),
-      recipes: withIds.map((c) => recipeLine(c.id, c.recipe)).join("\n"),
-      colorsFull: colorsFile([...COLORS, ...withIds]),
-      recipesFull: recipesFile([...Object.entries(RECIPES), ...withIds.map((c) => [c.id, c.recipe])]),
-    };
-  }, [ready]);
+    })), catalog.map((c) => c.id));
+    return { count: rows.length, rows };
+  }, [ready, catalog]);
 
-  // Écrit directement colors.js et recipes.js (npm run dev uniquement), puis retire les formules enregistrées du lot.
+  // Enregistre les formules prêtes dans Supabase, puis les retire du lot et recharge le nuancier.
   const save = async () => {
     setSaving(true);
     try {
-      const res = await fetch("/api/import", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ colors: output.colorsFull, recipes: output.recipesFull }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Erreur ${res.status}`);
+      const { error } = await supabase.from("kapci_colors").insert(output.rows.map(toRow));
+      if (error) {
+        if (/row-level security|permission/i.test(error.message)) throw new Error("ce compte n’est pas autorisé à écrire dans le nuancier");
+        if (/duplicate key/i.test(error.message)) throw new Error("une de ces formules existe déjà (rechargez la page)");
+        throw new Error(error.message);
+      }
       const done = new Set(ready.map(({ draft }) => draft.key));
       setDrafts((ds) => ds.filter((d) => !done.has(d.key)));
       setNotice({ type: "ok", text: `${output.count} formule${output.count > 1 ? "s" : ""} enregistrée${output.count > 1 ? "s" : ""} dans le nuancier.` });
+      router.refresh();
     } catch (e) {
-      setNotice({ type: "error", text: `Enregistrement impossible : ${e.message}. Utilisez le téléchargement ci-dessous.` });
+      setNotice({ type: "error", text: `Enregistrement impossible : ${e.message}.` });
     } finally {
       setSaving(false);
     }
   };
 
-  const copy = async (what, value) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(what);
-      setTimeout(() => setCopied(null), 1600);
-    } catch {
-      setNotice({ type: "error", text: "Copie impossible : sélectionnez le texte et copiez-le à la main." });
-    }
-  };
-
   return (
     <div className="importer">
+      <section className="panel" aria-labelledby="auth-title">
+        <h2 id="auth-title" className="sectionTitle">Accès administrateur</h2>
+        {!supabase ? (
+          <p className="errMsg">Supabase n’est pas configuré (variables <code>NEXT_PUBLIC_SUPABASE_URL</code> et <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> absentes). Vous pouvez analyser des formules, mais pas les enregistrer.</p>
+        ) : session ? (
+          <>
+            <p className="muted">Connecté : <strong>{session.user.email}</strong>{isAdmin ? " · accès à l’enregistrement" : " · compte non autorisé à enregistrer"}</p>
+            {!isAdmin && <p className="errMsg">Ce compte n’est pas dans <code>kapci_admins</code> : demandez à l’administrateur de l’ajouter.</p>}
+            <div className="actions"><button type="button" className="ghostBtn" onClick={signOut}>Se déconnecter</button></div>
+          </>
+        ) : (
+          <form onSubmit={signIn}>
+            <p className="muted">Connectez-vous avec votre compte pour enregistrer des formules. La lecture du nuancier reste publique.</p>
+            <div className="fields">
+              <label className="wide">E-mail<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required /></label>
+              <label>Mot de passe<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /></label>
+            </div>
+            <div className="actions"><button type="submit" className="primaryBtn" disabled={signingIn}>{signingIn ? "Connexion…" : "Se connecter"}</button></div>
+            {authMsg && <p className="errMsg" role="alert">{authMsg}</p>}
+          </form>
+        )}
+        {supabase && source === "static" && <p className="errMsg">La base n’a pas pu être lue : le nuancier affiché vient des fichiers locaux. Vérifiez que le script SQL a été exécuté.</p>}
+      </section>
+
       <section className="panel" aria-labelledby="paste-title">
         <h2 id="paste-title" className="sectionTitle">Coller une ou plusieurs formules</h2>
         <ol className="steps">
@@ -163,31 +195,15 @@ export default function Importer() {
 
       {output.count > 0 && (
         <section className="panel" aria-labelledby="out-title">
-          <h2 id="out-title" className="sectionTitle">Code à ajouter</h2>
+          <h2 id="out-title" className="sectionTitle">Enregistrer dans le nuancier</h2>
+          <p className="muted">{output.count} formule{output.count > 1 ? "s" : ""} prête{output.count > 1 ? "s" : ""} : elle{output.count > 1 ? "s apparaîtront" : " apparaîtra"} tout de suite sur le site, sans redéploiement.</p>
           <div className="actions">
-            <button type="button" className="primaryBtn" onClick={save} disabled={saving}>{saving ? "Enregistrement…" : `Enregistrer ${output.count} formule${output.count > 1 ? "s" : ""} dans le nuancier`}</button>
+            <button type="button" className="primaryBtn" onClick={save} disabled={saving || !isAdmin}>
+              {saving ? "Enregistrement…" : `Enregistrer ${output.count} formule${output.count > 1 ? "s" : ""}`}
+            </button>
           </div>
+          {!isAdmin && <p className="errMsg">{session ? "Ce compte n’est pas autorisé à enregistrer." : "Connectez-vous ci-dessus pour enregistrer."}</p>}
           {notice && <p className={notice.type === "ok" ? "okMsg" : "errMsg"} role="status">{notice.text}</p>}
-          <p className="muted">
-            Sinon : téléchargez les deux fichiers complets (formules existantes + {output.count} nouvelle{output.count > 1 ? "s" : ""}) et remplacez
-            {" "}<code>src/data/colors.js</code> et <code>src/data/recipes.js</code>. Pensez ensuite à vider le lot.
-          </p>
-          <div className="actions">
-            <button type="button" className="primaryBtn" onClick={() => download("colors.js", output.colorsFull)}>Télécharger colors.js</button>
-            <button type="button" className="primaryBtn" onClick={() => download("recipes.js", output.recipesFull)}>Télécharger recipes.js</button>
-          </div>
-
-          <h3 className="codeTitle">Ou copiez seulement les nouvelles lignes</h3>
-          <div className="codeBlock">
-            <div className="codeHead"><span>colors.js, dans <code>COLORS = [ … ]</code></span>
-              <button type="button" className="ghostBtn small" onClick={() => copy("colors", output.colors)}>{copied === "colors" ? "Copié" : "Copier"}</button></div>
-            <pre>{output.colors}</pre>
-          </div>
-          <div className="codeBlock">
-            <div className="codeHead"><span>recipes.js, dans <code>RECIPES = {"{ … }"}</code></span>
-              <button type="button" className="ghostBtn small" onClick={() => copy("recipes", output.recipes)}>{copied === "recipes" ? "Copié" : "Copier"}</button></div>
-            <pre>{output.recipes}</pre>
-          </div>
         </section>
       )}
     </div>

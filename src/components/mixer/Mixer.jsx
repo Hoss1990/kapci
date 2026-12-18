@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CATALOG } from "@/lib/catalog";
 import { findColors, parseAmount, toGrams, computeFormula } from "@/lib/mixer";
 import { fmt } from "@/lib/format";
 import { paint } from "@/lib/paint";
@@ -10,10 +9,10 @@ import { PAINT_LINES } from "@/data/toners";
 import FormulaTable from "./FormulaTable";
 import ManualAdd from "./ManualAdd";
 
-const CODES = [...new Set(CATALOG.map((c) => c.code))].sort();
 const variantLabel = (c) => `${c.maker} · ${c.name} · ${PAINT_LINES[c.line].name}${c.years ? ` · ${c.years}` : ""}`;
 
-export default function Mixer() {
+export default function Mixer({ catalog }) {
+  const CODES = useMemo(() => [...new Set(catalog.map((c) => c.code))].sort(), [catalog]);
   const [code, setCode] = useState("");
   const [variantId, setVariantId] = useState("");
   const [qty, setQty] = useState("500");
@@ -21,7 +20,7 @@ export default function Mixer() {
   // Ajouts manuels, rangés par formule pour ne pas se mélanger quand on change de code.
   const [extrasById, setExtrasById] = useState({});
 
-  const matches = findColors(code);
+  const matches = findColors(catalog, code);
   const color = matches.find((c) => c.id === variantId) ?? matches[0];
   const totalG = toGrams(parseAmount(qty), unit);
   const formula = color && Number.isFinite(totalG) ? computeFormula(color, totalG) : null;
@@ -80,10 +79,10 @@ export default function Mixer() {
         )}
       </div>
 
-      {!CATALOG.length && (
+      {!catalog.length && (
         <p className="hint">Le nuancier est vide. <Link className="linkBtn" href="/import">Importez vos formules Kapci</Link> pour commencer.</p>
       )}
-      {CATALOG.length > 0 && !code && (
+      {catalog.length > 0 && !code && (
         <p className="hint">Entrez un code, par exemple <button type="button" className="linkBtn" onClick={() => setCode(CODES[0])}>{CODES[0]}</button>, pour afficher la formule.</p>
       )}
       {message && <p className="alert" role="alert">{message}</p>}
