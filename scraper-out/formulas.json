@@ -1,0 +1,76 @@
+[
+  {
+    "key": "dmxt5eeb10",
+    "maker": "VOLKSWAGEN",
+    "code": "LB5D",
+    "name": "EISVOGELBLAU",
+    "years": "2020 - 2020",
+    "line": "670",
+    "hex": "",
+    "loose": false,
+    "mixedLines": false,
+    "infoLine": "670",
+    "parts": [
+      {
+        "code": "B477",
+        "name": "Trans. DEEP Green Blue",
+        "weight": 770.2,
+        "accum": 770.2
+      },
+      {
+        "code": "B392",
+        "name": "Black",
+        "weight": 6.3,
+        "accum": 776.5
+      },
+      {
+        "code": "B222",
+        "name": "Opa.Red. Yellow",
+        "weight": 6.3,
+        "accum": 782.8
+      },
+      {
+        "code": "B650",
+        "name": "Oxide Red",
+        "weight": 10.1,
+        "accum": 792.9
+      },
+      {
+        "code": "B707",
+        "name": "Flip Flop Adjuster",
+        "weight": 18.9,
+        "accum": 811.8
+      },
+      {
+        "code": "B151",
+        "name": "Met.S.D. Med. C.",
+        "weight": 25.3,
+        "accum": 837.1
+      },
+      {
+        "code": "B970",
+        "name": "P. BR. Green C.",
+        "weight": 25.3,
+        "accum": 862.4
+      },
+      {
+        "code": "B111",
+        "name": "Met.S.D BRIL.",
+        "weight": 88.4,
+        "accum": 950.8
+      }
+    ],
+    "id": "volkswagen-lb5d-670",
+    "recipe": {
+      "B477": 81.0055,
+      "B392": 0.6626,
+      "B222": 0.6626,
+      "B650": 1.0623,
+      "B707": 1.9878,
+      "B151": 2.6609,
+      "B970": 2.6609,
+      "B111": 9.2974
+    },
+    "total": 950.7999999999998
+  }
+]

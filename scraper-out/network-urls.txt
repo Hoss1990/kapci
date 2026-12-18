@@ -1,0 +1,181 @@
+GET 200 https://kapcimix.com/assets/locales/en/translation.json
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLinesByBrand/true
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLines/false
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDocumentations
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetFleets
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1?VehicleTypeID=1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCountries
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetRfu
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetVehicleTypes
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorNames/ColorNames  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorCodes/ColorCodes  <-- contient des codes toner
+GET 200 https://kapcimix.com/assets/locales/en/translation.json
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLinesByBrand/true
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLines/false
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1?VehicleTypeID=1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDocumentations
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetFleets
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCountries
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetRfu
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetVehicleTypes
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorCodes/ColorCodes  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorNames/ColorNames  <-- contient des codes toner
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607235083&cv=11&fst=1797607235083&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=1~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607235806&cv=11&fst=1797607235806&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=2~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://api.kapcimix.com/KapciMixAPI/CustomerData/GetCustomerColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&PaintLineID=C&PrivateColors=false&PartnersColors=false&PublicColors=true
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorFormula/-72493  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetLabelStyle/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/-72493
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetPlasticPartsColors/-72493
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorVariants/-72493
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetToners/C  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorCarModels/-72493
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLines/false
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetToners/B?leadFree=true  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetLabelStyle/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetFillers
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetMixingFillersRatio
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetFillerClearCoatProducts  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLines/false
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1?VehicleTypeID=1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDocumentations
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetFleets
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCountries
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetRfu
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetVehicleTypes
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorCodes/ColorCodes  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorNames/ColorNames  <-- contient des codes toner
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607285208&cv=11&fst=1797607285208&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FLogin&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=3~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607291810&cv=11&fst=1797607291810&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=4~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607293568&cv=11&fst=1797607293568&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=5~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607298138&cv=11&fst=1797607298138&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=6~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607847365&cv=11&fst=1797607847365&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=7~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB6U&PaintLineID=B,C
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172006
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/37731
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172007
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172009
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172189
+GET 200 https://api.kapcimix.com/KapciMixAPI/CustomerData/GetCustomerColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB6U&PaintLineID=B,C&PrivateColors=false&PartnersColors=false&PublicColors=true
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetFleetsColors?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB6U&PaintLineID=B,C
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607891222&cv=11&fst=1797607891222&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=8~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172006
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/37731
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172007
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172189
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/172009
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607891843&cv=11&fst=1797607891843&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=9~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://api.kapcimix.com/KapciMixAPI/CustomerData/GetCustomerColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB9Z&PaintLineID=B,C&PrivateColors=false&PartnersColors=false&PublicColors=true
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetFleetsColors?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB9Z&PaintLineID=B,C
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB9Z&PaintLineID=B,C
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/289545
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/240225
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/538951
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/535905
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/535889
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/545809
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorFormula/-13022  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetLabelStyle/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetPlasticPartsColors/-13022
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorVariants/-13022
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/-13022
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorCarModels/-13022
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetToners/B  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorFormula/240225  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetLabelStyle/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/240225
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetToners/B  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorVariants/240225
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetPlasticPartsColors/240225
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorCarModels/240225
+GET 200 https://kapcimix.com/assets/locales/en/translation.json
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLinesByBrand/true
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLines/false
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1?VehicleTypeID=1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDocumentations
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetFleets
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCountries
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetRfu
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetVehicleTypes
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607972904&cv=11&fst=1797607972904&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=18&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=10~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorCodes/ColorCodes  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorNames/ColorNames  <-- contient des codes toner
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797607979965&cv=11&fst=1797607979965&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=18&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=11~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://api.kapcimix.com/KapciMixAPI/CustomerData/GetCustomerColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB5D&PaintLineID=B,C&PrivateColors=false&PartnersColors=false&PublicColors=true
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetFleetsColors?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB5D&PaintLineID=B,C
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=LB5D&PaintLineID=B,C
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorFormula/395320  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetLabelStyle/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetToners/B  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetPlasticPartsColors/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorVariants/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorCarModels/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorFormula/395320  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetLabelStyle/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetPlasticPartsColors/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorCarModels/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorVariants/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/395320
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetToners/B  <-- contient des codes toner
+GET 200 https://kapcimix.com/assets/locales/en/translation.json
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLinesByBrand/true
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://kapcimix.com/AppSettings.json
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetPaintLines/false
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1?VehicleTypeID=1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDocumentations
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetFleets
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCars/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorGroups
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetCountries
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetRfu
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetDatabaseVersions
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetVehicleTypes
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorCodes/ColorCodes  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetColorNames/ColorNames  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/CustomerData/GetCustomerColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=DECORAMA+GREY+RMX&PaintLineID=B,C&PrivateColors=false&PartnersColors=false&PublicColors=true
+GET 200 https://www.googleadservices.com/pagead/conversion/609464062/?random=1797608100619&cv=11&fst=1797608100619&fmt=7&bg=ffffff&guid=ON&async=1&en=conversion&gtm=45be6ch0h2v9102897596z89116598769za20gzb9116598769zd9116598769xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~119404696~120213116~120385422~123322201~125040403~125040411&u_w=1400&u_h=900&url=https%3A%2F%2Fkapcimix.com%2FFormulaSearch&rcb=9&label=yGGnCLbo95wYEP7dzqIC&frm=0&tiba=Kapci%20Mix&bttype=purchase&value=0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1750148715.1797607024&uaa=x86&uab=64&uafvl=Chromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uamb=0&uam=&uap=Windows&uapv=15.0.0&uaw=0&_tu=CA&gcl_ctr=12~0~0~0&category=acrcp_v1_512&ept=5
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetFleetsColors?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=DECORAMA+GREY+RMX&PaintLineID=B,C
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColors2?page=1&pageSize=10&vehicleTypeID=1&LeadFree=true&ColorCode=DECORAMA+GREY+RMX&PaintLineID=B,C
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/229157
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorFormula/229157  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetLabelStyle/1
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorDocumentations/229157
+GET 200 https://api.kapcimix.com/KapciMixAPI/MasterData/GetToners/B  <-- contient des codes toner
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetPlasticPartsColors/229157
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorCarModels/229157
+GET 200 https://api.kapcimix.com/KapciMixAPI/FormulaSearch/GetColorVariants/229157
