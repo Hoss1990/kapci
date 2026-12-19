@@ -1,10 +1,9 @@
-import { Hanken_Grotesk, IBM_Plex_Mono, Fraunces } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import PwaRegister from "@/components/pwa/PwaRegister";
 
-const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-mono", display: "swap" });
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
 
 export const metadata = {
   title: "Kapci – Nuancier de peintures automobiles",
@@ -25,12 +24,12 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f5f3ef",
+  themeColor: "#f5f6f8",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={`${body.variable} ${mono.variable} ${display.variable}`}>
+    <html lang="fr" className={`${body.variable} ${display.variable}`}>
       <body>
         {children}
         <PwaRegister />

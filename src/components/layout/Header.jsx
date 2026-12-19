@@ -8,7 +8,7 @@ export default function Header({
   lead = "Entrez un code couleur et une quantité pour obtenir la formule, ou parcourez le nuancier.",
 }) {
   return (
-    <header className="top">
+    <header className={`top${current === "home" ? " topHome" : ""}`}>
       <div className="topBar">
         <div className="brand">
           <span className="mark" aria-hidden="true">K</span>

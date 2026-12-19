@@ -10,8 +10,8 @@ export default function manifest() {
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",
-    background_color: "#f5f3ef",
-    theme_color: "#f5f3ef",
+    background_color: "#f5f6f8",
+    theme_color: "#f5f6f8",
     categories: ["business", "productivity"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

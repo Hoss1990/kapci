@@ -12,6 +12,7 @@ import { mixToRow, mixFromRow, todayISO } from "@/lib/mixes";
 import { buildCatalog, fromRow } from "@/lib/catalog";
 import { PREFILL_KEY } from "@/components/shade/ShadeForm";
 import AuthPanel from "@/components/auth/AuthPanel";
+import Num from "@/components/ui/Num";
 import FormulaTable from "./FormulaTable";
 import ManualAdd from "./ManualAdd";
 
@@ -214,8 +215,8 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
           <label className="fUnit">
             Unité
             <select value={unit} onChange={(e) => setUnit(e.target.value)}>
-              <option value="g">grammes</option>
-              <option value="kg">kilogrammes</option>
+              <option value="g">g</option>
+              <option value="kg">kg</option>
             </select>
           </label>
           {matches.length > 1 && (
@@ -271,7 +272,7 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
                 </span>
               </div>
               <div className="resultTotal">
-                <span className="big-num">{fmt(totalG + extrasG)}</span>
+                <span className="big-num"><Num value={totalG + extrasG} /></span>
                 <span className="unit">grammes au total</span>
               </div>
             </div>
