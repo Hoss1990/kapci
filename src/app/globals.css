@@ -432,3 +432,152 @@ button, a, input, select, textarea { touch-action: manipulation; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Mélanges enregistrés (client, date de mix) ---------- */
+.mixMeta { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+.saveBar { display: grid; gap: 12px; margin-top: 28px; padding: clamp(16px, 3vw, 22px); border: 1px solid rgba(155, 122, 58, 0.35); border-radius: var(--r-panel); background: #fdf9f0; }
+.saveText h3 { margin: 0 0 4px; font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 1.15rem; }
+.saveText p { margin: 0; font-size: 0.86rem; color: var(--panel-muted); }
+.saveBar .actions { margin-top: 0; }
+.saveBar .okMsg, .saveBar .errMsg { margin: 0; }
+.mixer + .authPanel { margin-top: -24px; margin-bottom: 56px; }
+a.badge { text-decoration: none; }
+a.badge:hover { background: rgba(201, 163, 91, 0.12); }
+
+.mixSearch { display: flex; gap: 10px; margin-bottom: 18px; }
+.mixSearch input { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--surface); color: var(--ink); font: inherit; }
+.mixSearch input:focus { outline: none; border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(201, 163, 91, 0.22); }
+.mixNew { display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 0 22px; text-decoration: none; white-space: nowrap; }
+.mixCards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.mixCard { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.mixCard .swatch { width: 52px; height: 52px; border-radius: 12px; }
+.mixInfo { display: grid; gap: 2px; min-width: 0; font-size: 0.86rem; color: var(--muted); }
+.mixInfo strong { color: var(--ink); font-size: 1.02rem; }
+.mixInfo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mixActions { display: flex; gap: 8px; }
+.mixActions .ghostBtn { display: inline-flex; align-items: center; text-decoration: none; }
+
+@media (max-width: 640px) {
+  .mixMeta { grid-template-columns: 1fr; }
+  .mixSearch { flex-direction: column; }
+  .mixCard { grid-template-columns: auto 1fr; }
+  .mixActions { grid-column: 1 / -1; }
+  .mixActions .ghostBtn { flex: 1; justify-content: center; }
+  .saveBar .actions .primaryBtn, .saveBar .actions .ghostBtn { flex: 1 1 100%; }
+}
+.clientLink { margin: 10px 0 0; }
+
+/* ---------- Nuances personnalisées ---------- */
+.shadeForm .sectionHead { align-items: center; }
+.shadeBack { display: inline-flex; align-items: center; text-decoration: none; }
+.shadeBase { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 18px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--r-ctl); background: #fbfaf8; }
+.shadeBase label { display: grid; gap: 4px; flex: 1 1 200px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.shadeBase input, .shadeBase select { font: inherit; font-size: 0.92rem; letter-spacing: 0; text-transform: none; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); min-width: 0; }
+.shadeBase .ghostBtn { min-height: 44px; }
+.fields .full { grid-column: 1 / -1; }
+.fields textarea { font: inherit; font-size: 0.92rem; letter-spacing: 0; text-transform: none; min-height: 76px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); width: 100%; resize: vertical; }
+.fields textarea:focus { outline: none; border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(201, 163, 91, 0.22); }
+.shadePreview { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.shadePreview > div { display: grid; font-size: 0.82rem; }
+.shadePreview .swatch { width: 52px; height: 52px; }
+.partsWrap { overflow-x: auto; }
+.shadeParts td { vertical-align: middle; }
+.shadeParts input { font: inherit; font-size: 0.92rem; width: 100%; min-width: 80px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); }
+.shadeParts input.num { text-align: right; }
+.shadeParts input:focus { outline: none; border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(201, 163, 91, 0.22); }
+.shadeActions { margin-top: 22px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.detailAdmin { display: grid; gap: 8px; margin-top: 10px; }
+.detailAdmin .ghostBtn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+@media (max-width: 640px) {
+  .shadeParts input { font-size: 16px; }
+  .shadeBase .ghostBtn { flex: 1 1 100%; }
+}
+
+/* ---------- Téléphone : pages Mélanges, Nuances perso et ajouts ---------- */
+.importer > * { min-width: 0; }
+
+@media (max-width: 640px) {
+  /* Menu : la marque au-dessus, quatre onglets de même largeur dessous (sans débordement). */
+  .topBar { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .nav { width: 100%; }
+  .nav a { flex: 1 1 0; justify-content: center; text-align: center; padding: 7px 4px; white-space: nowrap; }
+
+  /* Le lien « Tous les mélanges » reste visible (le badge « Calcul en grammes » est masqué sur téléphone). */
+  .mixerHead { flex-wrap: wrap; }
+  .mixerHead a.badge { display: inline-flex; align-items: center; min-height: 36px; }
+
+  .sectionHead { flex-wrap: wrap; align-items: center; }
+  .shadeBack { min-height: 40px; }
+
+  /* Champs de date et de texte : pleine largeur, même hauteur que les autres (iOS réduit les champs date). */
+  .mixInputs input[type="date"], .fields input[type="date"] { width: 100%; min-width: 0; min-height: 50px; -webkit-appearance: none; appearance: none; }
+  .mixMeta { gap: 12px; }
+
+  /* Barre d'enregistrement du mixeur : boutons pleine largeur, l'un sous l'autre. */
+  .saveBar .actions { flex-direction: column; }
+  .saveBar .actions .primaryBtn, .saveBar .actions .ghostBtn { width: 100%; flex: none; }
+
+  /* Listes (mélanges, nuances) : textes à la ligne plutôt que coupés, boutons côte à côte. */
+  .mixCard { padding: 12px 14px; gap: 12px; }
+  .mixCard .swatch { width: 44px; height: 44px; }
+  .mixInfo span { white-space: normal; overflow-wrap: anywhere; }
+  .mixActions .ghostBtn.small { min-height: 44px; }
+  .mixSearch input { font-size: 16px; }
+  .mixNew { min-height: 50px; width: 100%; }
+
+  /* Formulaire de nuance */
+  .shadeForm { padding: 16px; }
+  .shadeBase label, .shadeBase select { flex: 1 1 100%; width: 100%; }
+  .shadeBase input, .shadeBase select { min-height: 48px; font-size: 16px; }
+  .shadePreview { align-items: flex-start; }
+  .shadePreview > div { min-width: 0; overflow-wrap: anywhere; }
+  .fields input, .fields select, .fields textarea { min-height: 48px; font-size: 16px; }
+  .fields textarea { min-height: 96px; }
+
+  /* Toners : la table devient une liste de cartes (toner et poids sur une ligne, désignation et % dessous). */
+  .partsWrap { overflow: visible; }
+  .shadeParts, .shadeParts tbody, .shadeParts tfoot { display: block; }
+  .shadeParts thead { display: none; }
+  .shadeParts tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end;
+    grid-template-areas: "code grams del" "name name pct"; gap: 8px 10px;
+    margin-bottom: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #fbfaf8;
+  }
+  .shadeParts td { display: block; padding: 0; border: 0; min-width: 0; }
+  .shadeParts td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 4px;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  }
+  .shadeParts tbody td:nth-child(1) { grid-area: code; }
+  .shadeParts tbody td:nth-child(2) { grid-area: name; align-self: center; font-size: 0.84rem; color: var(--muted); }
+  .shadeParts tbody td:nth-child(3) { grid-area: grams; }
+  .shadeParts tbody td:nth-child(4) { grid-area: pct; text-align: right; align-self: center; }
+  .shadeParts tbody td:nth-child(4)::before { text-align: right; }
+  .shadeParts tbody td:nth-child(5) { grid-area: del; }
+  .shadeParts input { min-width: 0; min-height: 48px; }
+  .shadeParts .iconBtn { width: 48px; height: 48px; margin: 0; border: 1px solid var(--line); background: var(--surface); }
+  .shadeParts tfoot tr {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; align-items: baseline;
+    padding: 10px 12px; border-top: 1px solid var(--line);
+  }
+  .shadeParts tfoot td { display: block; padding: 0; border: 0; }
+  .shadeParts tfoot td:nth-child(4) { display: none; }
+
+  /* Boutons d'action : pleine largeur ; « Enregistrer » reste collé en bas de l'écran pendant le défilement. */
+  .shadeForm .actions .ghostBtn { width: 100%; }
+  .shadeActions {
+    position: sticky; bottom: 0; z-index: 5; flex-direction: column; margin: 18px -16px -16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-panel) var(--r-panel);
+  }
+  .shadeActions .primaryBtn, .shadeActions .ghostBtn { width: 100%; flex: none; }
+
+  .detailAdmin .ghostBtn.small { min-height: 46px; }
+}
+
+@media (max-width: 380px) {
+  .shadeParts tbody tr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "code del" "grams grams" "name pct"; }
+  .nav a { font-size: 0.78rem; padding: 7px 2px; }
+}

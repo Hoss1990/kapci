@@ -15,6 +15,8 @@ export default function Header({
         </div>
         <nav className="nav" aria-label="Navigation">
           <Link href="/" aria-current={current === "home" ? "page" : undefined}>Nuancier</Link>
+          <Link href="/mixes" aria-current={current === "mixes" ? "page" : undefined}>Mélanges</Link>
+          <Link href="/nuances" aria-current={current === "nuances" ? "page" : undefined} title="Nuances personnalisées">Perso</Link>
           <Link href="/import" aria-current={current === "import" ? "page" : undefined}>Importer</Link>
         </nav>
       </div>
