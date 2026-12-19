@@ -1,4 +1,5 @@
 import Link from "next/link";
+import InstallButton from "@/components/pwa/InstallButton";
 
 export default function Header({
   current = "home",
@@ -18,6 +19,7 @@ export default function Header({
           <Link href="/mixes" aria-current={current === "mixes" ? "page" : undefined}>Mélanges</Link>
           <Link href="/nuances" aria-current={current === "nuances" ? "page" : undefined} title="Nuances personnalisées">Perso</Link>
           <Link href="/import" aria-current={current === "import" ? "page" : undefined}>Importer</Link>
+          <InstallButton />
         </nav>
       </div>
       <div className="heroText">

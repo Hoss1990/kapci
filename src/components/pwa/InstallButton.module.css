@@ -1,0 +1,12 @@
+.wrap { position: relative; display: inline-flex; flex-direction: column; align-items: flex-end; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px;
+  border: 1px solid var(--gold-deep); border-radius: 999px; background: transparent; color: var(--gold-ink);
+  font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+}
+.btn:hover { background: var(--gold-soft); color: var(--ink); }
+.help {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; width: 240px; margin: 0; padding: 12px 14px;
+  border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-md);
+  font-size: 0.82rem; line-height: 1.45; color: var(--ink);
+}
