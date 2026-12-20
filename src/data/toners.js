@@ -11,6 +11,7 @@ const KAPCIBASE_670 = [
   ["B010", "WHITE", "L", "#FFFFFF"],
   ["B0100", "BINDER", "L", "#FFFFFF"],
   ["B0105", "SUPER WHITE", "L", "#FFFFFF"],
+  ["B010S", "SUPER WHITE", "L", "#FFFFFF"],
   ["B011", "TRANSPARENT BLUISH WHITE", "L", "#FFFFFF"],
   ["B012", "HIGH CONCENTRATED WHITE", "L", "#FFFFFF"],
   ["B110", "METALLIC FINE", "G", "#BDBDBD"],

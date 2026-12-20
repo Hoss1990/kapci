@@ -16,6 +16,8 @@ export default function ShadeList({ initialQuery = "" }) {
   const [shades, setShades] = useState(null);
   const [error, setError] = useState(null);
   const [q, setQ] = useState(initialQuery);
+  const [page, setPage] = useState(1);
+  const pageSize = 18;
 
   useEffect(() => {
     if (!supabase || !isAdmin) { setShades(null); return; }
@@ -43,6 +45,12 @@ export default function ShadeList({ initialQuery = "" }) {
       return words.every((w) => hay.includes(w));
     });
   }, [shades, q]);
+
+  const pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const paginatedShades = shown.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  useEffect(() => { setPage(1); }, [q]);
 
   const remove = async (c) => {
     if (!confirm(`Supprimer la nuance ${c.code}${c.client ? ` de ${c.client}` : ""} ?`)) return;
@@ -73,7 +81,7 @@ export default function ShadeList({ initialQuery = "" }) {
           {shades && shades.length > 0 && !shown.length && <p className="empty">Aucun résultat pour « {q} ».</p>}
 
           <ul className="mixCards">
-            {shown.map((c) => (
+            {paginatedShades.map((c) => (
               <li key={c.id} className="mixCard">
                 <span className="swatch" style={paint(c, 50)} aria-hidden="true" />
                 <div className="mixInfo">
@@ -88,6 +96,13 @@ export default function ShadeList({ initialQuery = "" }) {
               </li>
             ))}
           </ul>
+          {shown.length > pageSize && (
+            <nav className="pagination" aria-label="Pagination des nuances personnalisées">
+              <button type="button" className="pageControl" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1}>Précédent</button>
+              <span className="pageStatus" aria-live="polite">Page {currentPage} / {pageCount}</span>
+              <button type="button" className="pageControl" onClick={() => setPage((p) => Math.min(pageCount, p + 1))} disabled={currentPage === pageCount}>Suivant</button>
+            </nav>
+          )}
         </section>
       )}
     </div>

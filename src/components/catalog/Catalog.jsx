@@ -17,6 +17,8 @@ export default function Catalog({ catalog }) {
   const [finish, setFinish] = useState(ALL);
   const [selectedId, setSelectedId] = useState(catalog[0]?.id);
   const [pos, setPos] = useState(50);
+  const [page, setPage] = useState(1);
+  const pageSize = 18;
   const [sheetOpen, setSheetOpen] = useState(false); // fiche détail en feuille basse (téléphone)
 
   useEffect(() => {
@@ -42,7 +44,12 @@ export default function Catalog({ catalog }) {
     });
   }, [catalog, query, maker, line, finish]);
 
+  const pageCount = Math.max(1, Math.ceil(results.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const paginatedResults = results.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   const selected = catalog.find((c) => c.id === selectedId);
+
+  useEffect(() => { setPage(1); }, [query, maker, line, finish]);
 
   if (!catalog.length) {
     return (
@@ -88,11 +95,20 @@ export default function Catalog({ catalog }) {
         {results.length === 0 ? (
           <p className="empty">Aucune teinte ne correspond. Essayez un autre code ou retirez un filtre.</p>
         ) : (
-          <ul className="grid">
-            {results.map((c) => (
-              <ColorChip key={c.id} color={c} selected={c.id === selectedId} onSelect={select} />
-            ))}
-          </ul>
+          <>
+            <ul className="grid">
+              {paginatedResults.map((c) => (
+                <ColorChip key={c.id} color={c} selected={c.id === selectedId} onSelect={select} />
+              ))}
+            </ul>
+            {pageCount > 1 && (
+              <nav className="pagination" aria-label="Pagination du nuancier">
+                <button type="button" className="pageControl" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1}>Précédent</button>
+                <span className="pageStatus" aria-live="polite">Page {currentPage} / {pageCount}</span>
+                <button type="button" className="pageControl" onClick={() => setPage((p) => Math.min(pageCount, p + 1))} disabled={currentPage === pageCount}>Suivant</button>
+              </nav>
+            )}
+          </>
         )}
       </section>
     </div>
