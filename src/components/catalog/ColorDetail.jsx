@@ -6,7 +6,7 @@ import { useAdmin } from "@/lib/useAdmin";
 import { PAINT_LINES } from "@/data/toners";
 
 export default function ColorDetail({ color, pos, onPosChange, open, onClose }) {
-  const { isAdmin } = useAdmin();
+  const { isAdmin, canImport } = useAdmin();
   return (
     <section
       className="detail"
@@ -43,7 +43,7 @@ export default function ColorDetail({ color, pos, onPosChange, open, onClose }) 
       </button>
       {isAdmin && (
         <div className="detailAdmin">
-          <Link className="ghostBtn small" href={`/nuances/catalogue/${color.id}`}>Modifier cette nuance</Link>
+          {canImport && <Link className="ghostBtn small" href={`/nuances/catalogue/${color.id}`}>Modifier cette nuance</Link>}
           <Link className="ghostBtn small" href={`/nuances/nouvelle?base=${color.id}`}>Créer une variante perso</Link>
         </div>
       )}

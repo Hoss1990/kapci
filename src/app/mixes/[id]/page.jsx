@@ -10,15 +10,16 @@ export default async function EditMixPage({ params, searchParams }) {
   const { id } = await params;
   const sp = (await searchParams) ?? {};
   const { catalog } = await loadCatalog();
+  const copy = sp.refaire === "1";
   return (
     <main>
       <Header
         current="mixes"
         eyebrow="Mélange enregistré"
-        title="Modifier le mélange."
+        title={copy ? "Refaire le mélange." : "Modifier le mélange."}
         lead="Changez le client, la date de mix, la quantité ou les ajouts, puis enregistrez."
       />
-      <Mixer catalog={catalog} mixId={id} justSaved={sp.saved === "1"} />
+      <Mixer key={`${id}-${copy}`} copy={copy} catalog={catalog} mixId={id} justSaved={sp.saved === "1"} />
     </main>
   );
 }

@@ -784,3 +784,78 @@ h1, h2, h3, .sectionTitle, .detail h2, .resultTitle strong, .manualHead h3, .sav
   .formula.single td { padding-top: 9px; padding-bottom: 9px; }
   .formula.single .c-name { font-size: 0.86rem; }
 }
+
+/* Header et pages adaptables */
+.topBar { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand tools" "nav nav"; align-items: center; gap: 10px 12px; }
+.brand { grid-area: brand; }
+.topTools { grid-area: tools; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.nav { grid-area: nav; width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav a { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 10px; white-space: nowrap; }
+main > *, .mixInfo { min-width: 0; }
+.top h1, .lead { overflow-wrap: break-word; }
+@media (min-width: 820px) {
+  .topBar { grid-template-columns: auto 1fr auto; grid-template-areas: "brand nav tools"; }
+  .nav { width: auto; justify-self: end; }
+  .nav a { padding: 0 16px; }
+}
+@media (max-width: 640px) {
+  .sectionHead { flex-wrap: wrap; }
+  .sectionTitle { font-size: 1.35rem; }
+  .mixInfo span { white-space: normal; }
+  .mixSearch .mixNew { width: 100%; min-height: 46px; }
+}
+@media (max-width: 380px) { .nav a { padding: 0 7px; font-size: 0.74rem; } }
+
+/* Connecté : jusqu'à 1100 px, le menu passe sous la marque et le profil. */
+@media (min-width: 820px) and (max-width: 1099px) {
+  .topBar:has([data-account]) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand tools" "nav nav"; }
+  .topBar:has([data-account]) .nav { width: 100%; }
+}
+@media (max-width: 359px) { .topBar:has([data-account]) .brandName { display: none; } }
+
+/* Références */
+.refTools { display: grid; gap: 10px; }
+.refTabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.refTabs button { min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.refTabs button[aria-pressed="true"] { background: var(--blue); color: #ffffff; }
+.refTools input { width: 100%; min-width: 0; min-height: 52px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.refFamily { margin: 26px 0 10px; font-size: 1.1rem; }
+.refGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+.refCard { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.refChip { display: block; height: 84px; border-bottom: 1px solid var(--line); }
+.refChip.clear { background: repeating-conic-gradient(#e3e5ea 0 25%, #ffffff 0 50%) 0 0 / 16px 16px; }
+.refText { display: grid; gap: 3px; padding: 10px 12px 12px; font-size: 0.86rem; line-height: 1.3; }
+.refText strong { font-family: var(--font-mono), monospace; font-size: 1.15rem; }
+.refText small { color: var(--muted); font-size: 0.74rem; }
+@media (min-width: 700px) { .refTools { grid-template-columns: 280px 1fr; } }
+
+/* Correction de dépassement */
+.overpour { margin: 14px 0; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); }
+.overpour summary { padding: 14px 0; font-weight: 700; color: #7b1226; cursor: pointer; }
+.overpour[open] { padding-bottom: 14px; }
+.overpourInputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; }
+.overpourInputs label { display: grid; gap: 4px; font-size: 0.82rem; font-weight: 600; }
+.overpourInputs select, .overpourInputs input { width: 100%; min-width: 0; min-height: 50px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.overpourList { list-style: none; margin: 0 0 12px; padding: 0; }
+.overpourList li { display: grid; grid-template-columns: 1fr auto minmax(90px, auto); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; text-align: right; }
+.overpourList li > :first-child { text-align: left; }
+
+/* Pesée guidée et étiquette */
+.guidedStart { margin: 12px 0; }
+.guided { position: fixed; inset: 0; z-index: 100; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); background: #ffffff; color: var(--ink); }
+.guided > * { width: 100%; max-width: 460px; margin-inline: auto; }
+.guidedTop { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.guidedBody { flex: 1 0 auto; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; }
+.guidedDot { width: 72px; height: 72px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
+.guidedCode { font-family: var(--font-mono), monospace; font-size: 2.2rem; }
+.guidedTarget { font-size: clamp(3.6rem, 20vw, 6rem); font-weight: 700; line-height: 1; color: #1d4ed8; font-variant-numeric: tabular-nums; }
+.guidedActions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.guidedActions button { min-height: 64px; }
+.guidedMsg { margin-block: 0; font-weight: 700; color: #7b1226; text-align: center; }
+.potLabel { display: none; }
+@media print {
+  body.printingLabel > :not(.potLabel) { display: none !important; }
+  body.printingLabel > .potLabel { display: grid; gap: 1mm; width: 70mm; color: #000000; background: #ffffff; font-size: 10pt; }
+  .potLabel strong { font-size: 22pt; }
+}
+.userMark { display: grid; place-items: center; font-weight: 700; background: #eceef2; }

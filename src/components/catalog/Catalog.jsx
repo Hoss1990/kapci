@@ -55,7 +55,7 @@ export default function Catalog({ catalog }) {
     return (
       <section aria-label="Catalogue">
         <h2 className="sectionTitle">Nuancier</h2>
-        <p className="empty">Aucune formule pour l’instant. <Link href="/import">Importez vos formules Kapci</Link> : elles apparaîtront ici.</p>
+        <p className="empty">Aucune formule pour l’instant.</p>
       </section>
     );
   }

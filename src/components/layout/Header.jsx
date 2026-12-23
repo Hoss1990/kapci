@@ -1,5 +1,6 @@
-import Link from "next/link";
+import NavLinks from "./NavLinks";
 import InstallButton from "@/components/pwa/InstallButton";
+import UserMenu from "@/components/auth/UserMenu";
 
 export default function Header({
   current = "home",
@@ -14,12 +15,12 @@ export default function Header({
           <span className="mark" aria-hidden="true">K</span>
           <span className="brandName">Kapci</span>
         </div>
-        <nav className="nav" aria-label="Navigation">
-          <Link href="/" aria-current={current === "home" ? "page" : undefined}>Nuancier</Link>
-          <Link href="/mixes" aria-current={current === "mixes" ? "page" : undefined}>Mélanges</Link>
-          <Link href="/nuances" aria-current={current === "nuances" ? "page" : undefined} title="Nuances personnalisées">Perso</Link>
-          <Link href="/import" aria-current={current === "import" ? "page" : undefined}>Importer</Link>
+        <div className="topTools">
           <InstallButton />
+          <UserMenu />
+        </div>
+        <nav className="nav" aria-label="Navigation">
+          <NavLinks current={current} />
         </nav>
       </div>
       <div className="heroText">

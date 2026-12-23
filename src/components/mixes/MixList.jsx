@@ -85,6 +85,7 @@ export default function MixList({ initialQuery = "" }) {
                   <span>{formatDate(m.mixedOn)} · {fmt(m.quantityG)} g{m.extras.length ? ` · ${m.extras.length} ajout${m.extras.length > 1 ? "s" : ""}` : ""}</span>
                 </div>
                 <div className="mixActions">
+                  <Link className="ghostBtn small" href={`/mixes/${m.id}?refaire=1`}>Refaire</Link>
                   <Link className="ghostBtn small" href={`/mixes/${m.id}`}>Modifier</Link>
                   <button type="button" className="ghostBtn small" onClick={() => remove(m)}>Supprimer</button>
                 </div>

@@ -11,6 +11,9 @@ import { useAdmin } from "@/lib/useAdmin";
 import { mixToRow, mixFromRow, todayISO } from "@/lib/mixes";
 import { buildCatalog, fromRow } from "@/lib/catalog";
 import { PREFILL_KEY } from "@/components/shade/ShadeForm";
+import GuidedPour from "./GuidedPour";
+import PotLabel from "./PotLabel";
+import OverpourFix from "./OverpourFix";
 import AuthPanel from "@/components/auth/AuthPanel";
 import Num from "@/components/ui/Num";
 import FormulaTable from "./FormulaTable";
@@ -25,11 +28,11 @@ const explain = (message = "") => {
 };
 
 // `mixId` : si présent, le mélange enregistré est chargé pour être modifié.
-export default function Mixer({ catalog, mixId = null, justSaved = false }) {
+export default function Mixer({ catalog, mixId = null, justSaved = false, copy = false }) {
   const router = useRouter();
   const auth = useAdmin();
-  const { supabase, isAdmin } = auth;
-  const editing = Boolean(mixId);
+  const { supabase, isAdmin, canImport } = auth;
+  const editing = Boolean(mixId) && !copy; // copy : « Refaire », enregistre un nouveau mélange
 
   const [code, setCode] = useState("");
   const [variantId, setVariantId] = useState("");
@@ -42,7 +45,7 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
   const [client, setClient] = useState("");
   const [mixedOn, setMixedOn] = useState("");
   const [snapshot, setSnapshot] = useState(null); // couleur telle qu'elle était lors de l'enregistrement
-  const [load, setLoad] = useState(editing ? "wait" : "idle"); // wait | loading | ok | missing | error
+  const [load, setLoad] = useState(mixId ? "wait" : "idle"); // wait | loading | ok | missing | error
   const [saving, setSaving] = useState(false);
   const [knownClients, setKnownClients] = useState([]);
   const [customColors, setCustomColors] = useState([]); // nuances personnalisées (privées, administrateur seulement)
@@ -76,7 +79,7 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
 
   // Chargement du mélange à modifier (réservé aux administrateurs).
   useEffect(() => {
-    if (!editing || !supabase || !isAdmin) return;
+    if (!mixId || !supabase || !isAdmin) return;
     let cancelled = false;
     setLoad("loading");
     supabase.from("kapci_mixes").select("*").eq("id", mixId).maybeSingle().then(({ data, error }) => {
@@ -90,12 +93,12 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
       setQty(String(mix.quantityG).replace(".", ","));
       setUnit("g");
       setClient(mix.client);
-      setMixedOn(mix.mixedOn);
-      setExtrasById({ [mix.color.id]: mix.extras });
+      setMixedOn(copy ? todayISO() : mix.mixedOn);
+      setExtrasById({ [mix.color.id]: copy ? mix.extras.map((x) => ({ ...x, ref: mix.quantityG })) : mix.extras });
       setLoad("ok");
     });
     return () => { cancelled = true; };
-  }, [editing, mixId, supabase, isAdmin]);
+  }, [copy, mixId, supabase, isAdmin]);
 
   // La couleur enregistrée garde sa formule d'origine, même si le nuancier a changé depuis.
   const pool = useMemo(() => {
@@ -109,14 +112,20 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
   const totalG = toGrams(parseAmount(qty), unit);
   const formula = color && Number.isFinite(totalG) ? computeFormula(color, totalG) : null;
 
-  const extras = color ? extrasById[color.id] ?? [] : [];
+  // En mode « Refaire », les ajouts repris suivent la nouvelle quantité (ref = quantité d'origine).
+  const extras = (color ? extrasById[color.id] ?? [] : []).map(({ ref, ...x }) => (ref && totalG > 0 ? { ...x, grams: (x.grams * totalG) / ref } : x));
+  const keepTotal = (k) => {
+    setQty(String(Math.round(totalG * k * 100) / 100));
+    setUnit("g");
+    setExtrasById((m) => ({ ...m, [color.id]: extras.map((x) => ({ ...x, grams: x.grams * k })) }));
+  };
   const extrasG = extras.reduce((sum, x) => sum + x.grams, 0);
   const notes = extras.filter((x) => x.note);
   const addExtra = (x) => setExtrasById((m) => ({ ...m, [color.id]: [...(m[color.id] ?? []), x] }));
   const removeExtra = (id) => setExtrasById((m) => ({ ...m, [color.id]: (m[color.id] ?? []).filter((x) => x.id !== id) }));
 
   let message = null;
-  if (code && !matches.length) message = `Le code « ${code} » n’est pas encore dans le nuancier. Importez sa formule depuis la page Importer.`;
+  if (code && !matches.length) message = `Le code « ${code} » n’est pas encore dans le nuancier.${canImport ? " Importez sa formule depuis la page Importer." : ""}`;
   else if (color && !(totalG > 0)) message = "Entrez une quantité supérieure à 0.";
 
   const canSave = Boolean(color && formula && totalG > 0 && mixedOn && isAdmin && !saving);
@@ -171,7 +180,7 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
   };
 
   // Page de modification : tant que le mélange n'est pas chargé, on n'affiche que l'état de la connexion.
-  if (editing && load !== "ok") {
+  if (mixId && load !== "ok") {
     return (
       <div className="importer">
         {!isAdmin && <AuthPanel auth={auth} intro="Connectez-vous pour ouvrir et modifier ce mélange." />}
@@ -188,8 +197,8 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
     <>
       <section className="mixer" aria-label="Calcul de mélange">
         <div className="mixerHead">
-          <h2>{editing ? "Modifier le mélange" : "Formule de mélange"}</h2>
-          {editing ? <Link className="badge" href="/mixes">← Tous les mélanges</Link> : <span className="badge">Calcul en grammes</span>}
+          <h2>{editing ? "Modifier le mélange" : copy ? "Refaire le mélange" : "Formule de mélange"}</h2>
+          {mixId ? <Link className="badge" href="/mixes">← Tous les mélanges</Link> : <span className="badge">Calcul en grammes</span>}
         </div>
 
         <div className="mixInputs">
@@ -249,7 +258,7 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
           </p>
         )}
 
-        {!pool.length && (
+        {!pool.length && canImport && (
           <p className="hint">Le nuancier est vide. <Link className="linkBtn" href="/import">Importez vos formules Kapci</Link> pour commencer.</p>
         )}
         {pool.length > 0 && !code && (
@@ -277,6 +286,8 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
               </div>
             </div>
 
+            <GuidedPour key={`g-${color.id}-${totalG}-${extras.map((x) => x.id).join()}`} rows={formula.rows} extras={extras} onKeep={keepTotal} />
+
             <FormulaTable rows={formula.rows} extras={extras} totalG={totalG} onRemove={removeExtra} />
             {extrasG > 0 && (
               <p className="splitNote">Dont {fmt(extrasG)} g d’ajouts manuels (formule Kapci : {fmt(totalG)} g).</p>
@@ -293,6 +304,13 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
               </div>
             )}
 
+            <OverpourFix
+              key={`${color.id}-${totalG}-${extras.map((x) => x.id).join()}`}
+              rows={formula.rows}
+              extras={extras}
+              onKeep={keepTotal}
+            />
+
             <ManualAdd onAdd={addExtra} />
 
             <div className="saveBar">
@@ -308,6 +326,7 @@ export default function Mixer({ catalog, mixId = null, justSaved = false }) {
                   {saving ? "Enregistrement…" : editing ? "Enregistrer les modifications" : "Enregistrer le mélange"}
                 </button>
                 {isAdmin && <button type="button" className="ghostBtn" onClick={saveAsShade} disabled={saving}>Enregistrer comme nuance du client</button>}
+                <PotLabel client={client.trim()} color={color} line={formula.line.name} date={mixedOn} total={totalG + extrasG} />
                 {editing && <button type="button" className="ghostBtn" onClick={remove} disabled={saving}>Supprimer</button>}
               </div>
               {!isAdmin && <p className="manualErr">{supabase ? "Connectez-vous ci-dessous pour enregistrer." : "Supabase n’est pas configuré."}</p>}

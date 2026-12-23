@@ -1,3 +1,4 @@
+import AdminOnly from "@/components/auth/AdminOnly";
 import Header from "@/components/layout/Header";
 import ShadeForm from "@/components/shade/ShadeForm";
 
@@ -9,7 +10,7 @@ export default async function EditCatalogShadePage({ params }) {
   return (
     <main>
       <Header current="home" eyebrow="Nuancier" title="Modifier une nuance." lead="Corrigez le nom, les années, la gamme ou la formule d’une nuance du nuancier public." />
-      <ShadeForm mode="catalog" shadeId={id} />
+      <AdminOnly><ShadeForm mode="catalog" shadeId={id} /></AdminOnly>
     </main>
   );
 }
